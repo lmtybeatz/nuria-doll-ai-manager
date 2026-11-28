@@ -57,3 +57,47 @@ body.mobile-navigation-open{overflow:hidden}
 .stat-grid{gap:8px}.stat-card strong{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Refonte structurelle — hiérarchie, respiration et navigation */
+.sidebar{overflow:hidden}
+.nav-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 3px 12px;scrollbar-width:thin;scrollbar-color:#59466a transparent}
+.sidebar-bottom{flex:0 0 auto;padding-top:12px}
+.nav-group-label{padding-top:18px}
+.main-area{width:calc(100% - 258px);max-width:1540px}
+.view{min-width:0}
+.view>.intro-row{padding:4px 0 2px}
+.view>.intro-row h2{letter-spacing:-.7px;line-height:1.18}
+.view>.intro-row .muted{max-width:720px;line-height:1.65}
+.panel,.stat-card,.social-card{min-width:0}
+.panel-head{gap:12px}
+.panel-head>div{min-width:0}
+.dashboard-quick-access{margin:22px 0 4px;padding:20px 21px 21px;border:1px solid #ece6f0;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#fbf9fc 100%);box-shadow:0 8px 26px rgba(37,24,49,.035)}
+.dashboard-quick-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.dashboard-quick-heading .eyebrow{margin-bottom:4px}
+.dashboard-quick-heading h3{margin:0;color:#30243a;font:800 16px Manrope,sans-serif;letter-spacing:-.3px}
+.dashboard-quick-heading>span{color:#92879a;font-size:10px}
+.dashboard-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dashboard-quick-grid button{display:flex;align-items:center;gap:10px;min-width:0;min-height:70px;padding:12px;border:1px solid #eee8f2;border-radius:12px;background:#fff;text-align:left;transition:border-color .16s,transform .16s,box-shadow .16s}
+.dashboard-quick-grid button:hover{transform:translateY(-2px);border-color:#d9c9e5;box-shadow:0 8px 18px rgba(49,30,66,.06)}
+.dashboard-quick-grid .quick-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#f2edf7;color:#7047a6;font-size:17px}
+.dashboard-quick-grid button>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.dashboard-quick-grid strong{font:700 10px Manrope,sans-serif;color:#3b3044;line-height:1.3}
+.dashboard-quick-grid small{font-size:9px;color:#92889a;line-height:1.35}
+.dashboard-quick-grid b{color:#8c76a0;font-size:15px}
+.stat-card small{line-height:1.45}
+button:disabled{cursor:not-allowed}
+@media(max-width:1100px){.main-area{width:calc(100% - 258px)}.dashboard-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.sidebar{overflow-y:auto;overscroll-behavior:contain}
+.nav-list{overflow:visible;flex:0 0 auto}
+.sidebar-bottom{margin-top:auto}
+.main-area{width:100%}
+.dashboard-quick-access{padding:16px;margin-top:17px}
+.dashboard-quick-heading{align-items:flex-start;flex-direction:column;gap:5px}
+.dashboard-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dashboard-quick-grid button{min-height:68px;padding:10px;gap:8px}
+.dashboard-quick-grid .quick-icon{flex-basis:30px;width:30px;height:30px}
+.dashboard-quick-grid strong{font-size:9px}
+}
+@media(max-width:380px){.dashboard-quick-grid{grid-template-columns:1fr}.dashboard-quick-grid button{min-height:60px}}
