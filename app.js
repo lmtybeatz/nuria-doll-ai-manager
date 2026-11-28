@@ -418,7 +418,7 @@
     count.textContent=String(pending.length);
     count.classList.toggle('hidden',pending.length===0);
     if(summary)summary.textContent=pending.length?pending.length+' proposition(s) à vérifier':'Aucune validation en attente';
-    items.innerHTML='';
+    items.replaceChildren();
     if(!pending.length){
       const empty=document.createElement('p');empty.className='notification-empty';empty.textContent='Tout est à jour. Aucune proposition ne demande ton attention.';items.append(empty);
     }else{
@@ -432,21 +432,24 @@
       });
     }
     const permission=$('#notificationPermissionStatus'),enable=$('#enableNotifications');
+    const NotificationAPI=window.Notification;
+    const supported=typeof NotificationAPI!=='undefined';
+    const state=supported?NotificationAPI.permission:'unsupported';
     if(permission&&enable){
-      const supported='Notification' in window;
-      permission.textContent=!supported?'Alertes système non prises en charge par ce navigateur.':Notification.permission==='granted'?'Alertes du navigateur activées.':Notification.permission==='denied'?'Alertes bloquées dans les réglages du navigateur.':'Tu peux autoriser les alertes sur cet appareil.';
-      enable.textContent=Notification.permission==='granted'?'Alertes activées':Notification.permission==='denied'?'Voir les réglages du navigateur':'Activer les alertes';
-      enable.disabled=!supported||Notification.permission==='granted';
+      permission.textContent=!supported?'Alertes système non prises en charge par ce navigateur.':state==='granted'?'Alertes du navigateur activées.':state==='denied'?'Alertes bloquées dans les réglages du navigateur.':'Tu peux autoriser les alertes sur cet appareil.';
+      enable.textContent=state==='granted'?'Alertes activées':state==='denied'?'Voir les réglages du navigateur':'Activer les alertes';
+      enable.disabled=!supported||state==='granted';
     }
   }
   async function notifyParent(title,body){
-    if(!isNuriaDollArtist()||!('Notification' in window)||Notification.permission!=='granted')return;
+    const NotificationAPI=window.Notification;
+    if(!isNuriaDollArtist()||typeof NotificationAPI==='undefined'||NotificationAPI.permission!=='granted')return;
     try{
       const registration=await navigator.serviceWorker?.getRegistration('/');
       if(registration?.showNotification){
         await registration.showNotification(title,{body,icon:'/assets/icon.svg',badge:'/assets/icon.svg',tag:'nuria-ai-manager-parent',renotify:true,data:{url:'/'}});
       }else{
-        new Notification(title,{body,icon:'/assets/icon.svg',tag:'nuria-ai-manager-parent'});
+        new NotificationAPI(title,{body,icon:'/assets/icon.svg',tag:'nuria-ai-manager-parent'});
       }
     }catch(error){console.warn('Notification navigateur indisponible :',error);}
   }
@@ -459,9 +462,10 @@
   });
   $('#notificationClose')?.addEventListener('click',()=>{panel.classList.add('hidden');bell?.setAttribute('aria-expanded','false');});
   $('#enableNotifications')?.addEventListener('click',async()=>{
-    if(!('Notification' in window)){toast('Ce navigateur ne prend pas en charge les notifications.',true);return;}
+    const NotificationAPI=window.Notification;
+    if(typeof NotificationAPI==='undefined'){toast('Les notifications système ne sont pas prises en charge sur cet appareil. Le tableau de bord reste pleinement accessible.',true);renderNotificationCenter();return;}
     try{
-      const permission=await Notification.requestPermission();
+      const permission=await NotificationAPI.requestPermission();
       renderNotificationCenter();
       if(permission==='granted'){await notifyParent('AI MUSIC MANAGER','Les alertes de validation sont activées pour NURIA DOLL.');toast('Notifications activées sur cet appareil.');}
       else toast(permission==='denied'?'Autorisation refusée. Modifie-la dans les réglages du navigateur.':'Autorisation non accordée.',true);
