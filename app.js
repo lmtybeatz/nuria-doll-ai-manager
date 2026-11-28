@@ -119,12 +119,16 @@
       toast('Initialisation impossible : '+(error.message||'erreur inconnue'),true);
     }
   }
+  let appEntryStep='initialisation';
   function handleEntryError(error){
-    console.error('AI_MUSIC_MANAGER_APP_ENTRY',error);
+    console.error('AI_MUSIC_MANAGER_APP_ENTRY',appEntryStep,error);
     appReadyUserId=null;
     hide($('#appShell'));
-    showPublicHome();
-    toast('Connexion établie, mais le tableau de bord n’a pas pu se charger : '+(error?.message||'erreur inconnue')+'. Recharge la page pour réessayer.',true);
+    hide($('#publicHome'));
+    show($('#authScreen'));
+    $('#authTitle').textContent='Tableau de bord indisponible';
+    $('#authSubtitle').textContent='La connexion est valide, mais le chargement a échoué à l’étape « '+appEntryStep+' » : '+(error?.message||'erreur inconnue')+'. Ta session est conservée. Tu peux réessayer sans créer un nouveau compte.';
+    toast('Connexion réussie, mais le tableau de bord n’a pas pu se charger. Le détail est affiché sur cet écran.',true);
   }
   async function enterApp(){
     if(!user?.id)return;
@@ -132,19 +136,23 @@
     if(appEntryPromise)return appEntryPromise;
     const enteringUserId=user.id;
     appEntryPromise=(async()=>{
+    appEntryStep='préparation du compte';
     hide($('#authScreen'));
     hide($('#publicHome'));
     const shell=$('#appShell');
     $('#userEmail').textContent=user.email||'Compte connecté';
     updateAccountMenuIdentity();
+    appEntryStep='chargement des profils artistes';
     const createdFirstArtist=await loadArtists();
+    appEntryStep='préparation de l’assistant';
     renderAssistantConversation(activeArtistId);
     const savedView=readWorkspaceState().view;
     const validViews=['overview','brand','strategy','library','agent','connections','community','artists'];
-    // Restaurer la rubrique pendant que l'application est encore masquée.
-    // L'utilisateur ne voit donc jamais brièvement la vue d'ensemble par défaut.
+    appEntryStep='restauration de la rubrique';
     nav((tiktokOAuthResult||tiktokMcpOAuthResult)?'connections':(createdFirstArtist?'brand':(validViews.includes(savedView)?savedView:'overview')));
+    appEntryStep='affichage du tableau de bord';
     show(shell);
+    appEntryStep='chargement des données de l’artiste';
     await reloadArtistWorkspace();
     if(createdFirstArtist)toast('Bienvenue sur AI Music Manager. Ton premier espace artiste est prêt : complète son identité pour commencer.');
     if(tiktokOAuthResult==='connected')toast('Compte TikTok connecté à '+activeArtistName()+'.');
@@ -153,6 +161,7 @@
     else if(tiktokMcpOAuthResult==='error')toast('Connexion TikTok Social non aboutie. Motif : '+(tiktokMcpOAuthReason||'erreur inconnue')+'.',true);
     if(tiktokOAuthResult||tiktokMcpOAuthResult){history.replaceState({},'',location.pathname+location.hash);}
     appReadyUserId=enteringUserId;
+    appEntryStep='terminé';
     })();
     try{await appEntryPromise;}finally{appEntryPromise=null;}
   }
@@ -863,7 +872,8 @@
         toast(signupMode?'Compte créé et espace ouvert.':'Connexion réussie.');
       }
     }catch(error){
-      toast(error.message||'La connexion a échoué. Réessaie.',true);
+      if(user?.id)handleEntryError(error);
+      else toast(error.message||'La connexion a échoué. Réessaie.',true);
     }finally{
       button.disabled=false;
       button.innerHTML=signupMode?'Créer mon compte <span>→</span>':'Se connecter <span>→</span>';
