@@ -464,7 +464,7 @@
   });
   $('#notificationClose')?.addEventListener('click',()=>{panel.classList.add('hidden');bell?.setAttribute('aria-expanded','false');});
   $('#enableNotifications')?.addEventListener('click',async()=>{
-    const NotificationAPI=window.Notification;
+    const NotificationAPI=typeof window!=='undefined'?window['Notification']:undefined;
     if(typeof NotificationAPI==='undefined'){toast('Les notifications système ne sont pas prises en charge sur cet appareil. Le tableau de bord reste pleinement accessible.',true);renderNotificationCenter();return;}
     try{
       const permission=await NotificationAPI.requestPermission();
