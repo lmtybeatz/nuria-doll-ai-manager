@@ -412,6 +412,7 @@
 
   let parentApprovals=[];
   function renderNotificationCenter(){
+    try{
     const count=$('#notificationCount'),items=$('#notificationItems'),summary=$('#notificationSummary');
     if(!count||!items)return;
     const pending=parentApprovals.filter(x=>!x.approved);
@@ -432,7 +433,7 @@
       });
     }
     const permission=$('#notificationPermissionStatus'),enable=$('#enableNotifications');
-    const NotificationAPI=window.Notification;
+    const NotificationAPI=typeof window!=='undefined'?window['Notification']:undefined;
     const supported=typeof NotificationAPI!=='undefined';
     const state=supported?NotificationAPI.permission:'unsupported';
     if(permission&&enable){
@@ -440,9 +441,10 @@
       enable.textContent=state==='granted'?'Alertes activées':state==='denied'?'Voir les réglages du navigateur':'Activer les alertes';
       enable.disabled=!supported||state==='granted';
     }
+    }catch(error){console.warn('Centre de notifications indisponible, tableau de bord préservé :',error);}
   }
   async function notifyParent(title,body){
-    const NotificationAPI=window.Notification;
+    const NotificationAPI=typeof window!=='undefined'?window['Notification']:undefined;
     if(!isNuriaDollArtist()||typeof NotificationAPI==='undefined'||NotificationAPI.permission!=='granted')return;
     try{
       const registration=await navigator.serviceWorker?.getRegistration('/');
