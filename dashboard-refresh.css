@@ -103,16 +103,17 @@ button:disabled{cursor:not-allowed}
 @media(max-width:380px){.dashboard-quick-grid{grid-template-columns:1fr}.dashboard-quick-grid button{min-height:60px}}
 
 
-/* Correction prioritaire — compacter les six entrées de navigation des deux groupes */
-.sidebar .nav-list{row-gap:3px}
+
+/* Espacement resserré — entrées des groupes Projets artistiques et Outils & communication */
+.sidebar .nav-list{row-gap:1px!important}
 .sidebar .nav-list > .nav-item[data-view="brand"],
 .sidebar .nav-list > .nav-item[data-view="strategy"],
 .sidebar .nav-list > .nav-item[data-view="library"],
 .sidebar .nav-list > .nav-item[data-view="agent"],
 .sidebar .nav-list > .nav-item[data-view="connections"],
 .sidebar .nav-list > .nav-item[data-view="community"]{
-  min-height:34px;
-  padding-top:6px;
-  padding-bottom:6px;
-  line-height:1.25;
+  min-height:32px!important;
+  padding-top:5px!important;
+  padding-bottom:5px!important;
+  line-height:1.2!important;
 }
