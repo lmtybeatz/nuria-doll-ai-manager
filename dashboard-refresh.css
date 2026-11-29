@@ -104,16 +104,30 @@ button:disabled{cursor:not-allowed}
 
 
 
-/* Espacement resserré — entrées des groupes Projets artistiques et Outils & communication */
-.sidebar .nav-list{row-gap:1px!important}
-.sidebar .nav-list > .nav-item[data-view="brand"],
-.sidebar .nav-list > .nav-item[data-view="strategy"],
-.sidebar .nav-list > .nav-item[data-view="library"],
-.sidebar .nav-list > .nav-item[data-view="agent"],
-.sidebar .nav-list > .nav-item[data-view="connections"],
-.sidebar .nav-list > .nav-item[data-view="community"]{
-  min-height:32px!important;
-  padding-top:5px!important;
-  padding-bottom:5px!important;
-  line-height:1.2!important;
+
+/* Ajustement visible de la navigation : réduire réellement la hauteur et l'écart des entrées */
+.sidebar nav.nav-list{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  row-gap:0!important;
+}
+.sidebar nav.nav-list > button.nav-item[data-view="brand"],
+.sidebar nav.nav-list > button.nav-item[data-view="strategy"],
+.sidebar nav.nav-list > button.nav-item[data-view="library"],
+.sidebar nav.nav-list > button.nav-item[data-view="agent"],
+.sidebar nav.nav-list > button.nav-item[data-view="connections"],
+.sidebar nav.nav-list > button.nav-item[data-view="community"]{
+  box-sizing:border-box!important;
+  height:30px!important;
+  min-height:30px!important;
+  margin:0!important;
+  padding-top:3px!important;
+  padding-bottom:3px!important;
+  line-height:1.15!important;
+}
+.sidebar nav.nav-list > .nav-group-label{
+  margin:0!important;
+  padding-top:12px!important;
+  padding-bottom:4px!important;
 }
