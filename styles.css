@@ -1268,3 +1268,23 @@ body.tiktok-preview-open{overflow:hidden}
 .artist-knowledge-details-content>p.muted{margin:0 0 12px}
 .artist-knowledge-details-content .artist-knowledge-form{margin-top:0}
 @media(max-width:680px){.artist-knowledge-details-content{padding:10px}.artist-knowledge-details>summary{min-height:44px}}
+
+
+/* Gérer les artistes — rythme vertical plus proche de la présentation d'origine */
+#view-artists>.intro-row{margin:6px 0 14px}
+#view-artists .artist-research-panel{padding:18px}
+#view-artists .artist-research-panel>.panel-head{margin-bottom:7px}
+#view-artists .artist-research-panel>.panel-head .eyebrow{margin-bottom:3px}
+#view-artists .artist-research-panel>.muted{margin:0 0 10px;line-height:1.5}
+#view-artists .artist-research-form{gap:12px;margin:12px 0 9px;padding:14px}
+#view-artists .artist-research-history{gap:10px}
+#view-artists .artist-knowledge-section{margin-top:16px;padding-top:14px}
+#view-artists .artist-knowledge-section>.panel-head{margin-bottom:6px}
+#view-artists .artist-knowledge-section>.panel-head .eyebrow{margin-bottom:3px}
+#view-artists .artist-knowledge-summary{margin:5px 0 9px}
+#view-artists .artist-knowledge-details-content{padding:12px}
+@media(max-width:680px){
+  #view-artists .artist-research-panel{padding:14px}
+  #view-artists .artist-research-form{gap:10px;padding:11px}
+  #view-artists .artist-knowledge-section{margin-top:13px;padding-top:12px}
+}
