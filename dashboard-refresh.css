@@ -133,10 +133,12 @@ button:disabled{cursor:not-allowed}
 }
 
 
-/* Respiration légère entre les entrées des deux groupes du menu */
+/* Espacement plus aéré entre les entrées des deux groupes du menu */
 .sidebar nav.nav-list > button.nav-item[data-view="brand"],
 .sidebar nav.nav-list > button.nav-item[data-view="strategy"],
+.sidebar nav.nav-list > button.nav-item[data-view="library"],
 .sidebar nav.nav-list > button.nav-item[data-view="agent"],
-.sidebar nav.nav-list > button.nav-item[data-view="connections"]{
-  margin-bottom:4px!important;
+.sidebar nav.nav-list > button.nav-item[data-view="connections"],
+.sidebar nav.nav-list > button.nav-item[data-view="community"]{
+  margin-bottom:8px!important;
 }
