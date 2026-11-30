@@ -131,3 +131,12 @@ button:disabled{cursor:not-allowed}
   padding-top:12px!important;
   padding-bottom:4px!important;
 }
+
+
+/* Respiration légère entre les entrées des deux groupes du menu */
+.sidebar nav.nav-list > button.nav-item[data-view="brand"],
+.sidebar nav.nav-list > button.nav-item[data-view="strategy"],
+.sidebar nav.nav-list > button.nav-item[data-view="agent"],
+.sidebar nav.nav-list > button.nav-item[data-view="connections"]{
+  margin-bottom:4px!important;
+}
